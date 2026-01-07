@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rome Odunze Afro Clicker</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #C83803;
+            font-family: Impact, Arial, sans-serif;
+        }
+        
+        h1 {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+        }
+        
+        .counter {
+            color: white;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .container {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .base-image {
+            display: block;
+            max-width: 400px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .afro {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            background-image: url('Frome_Hair.png');
+            background-size: cover;
+            background-position: center;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .instructions {
+            color: white;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .reset-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: transform 0.1s;
+        }
+
+        .reset-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .reset-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+    <h1>The AfRome Simulator</h1>
+    <div class="counter">Clicks: <span id="clicks">0</span></div>
+    
+    <div class="container" id="container">
+        <div class="afro" id="afro"></div>
+        <img src="Frome_Head.png" 
+             alt="Rome Odunze" 
+             class="base-image"
+             id="image">
+    </div>
+    
+    <p class="instructions">Click the Rome to grow the Fro'me</p>
+    <button class="reset-btn" onclick="reset()">Reset</button>
+
+    <script>
+        let clicks = 0;
+        const afro = document.getElementById('afro');
+        const container = document.getElementById('container');
+        const clickCounter = document.getElementById('clicks');
+        
+        container.addEventListener('click', function() {
+            clicks++;
+            clickCounter.textContent = clicks;
+            
+            const newSize = 200 + (clicks * 15);
+            afro.style.width = newSize + 'px';
+            afro.style.height = newSize + 'px';
+            
+            // Add a little bounce effect
+            afro.style.transform = 'translate(-50%, -50%) scale(1.1)';
+            setTimeout(() => {
+                afro.style.transform = 'translate(-50%, -50%) scale(1)';
+            }, 100);
+        });
+
+        function reset() {
+            clicks = 0;
+            clickCounter.textContent = clicks;
+            afro.style.width = '200px';
+            afro.style.height = '200px';
+        }
+    </script>
+</body>
+</html>
